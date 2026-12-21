@@ -14,18 +14,18 @@ Use `shadow` to add depth cues by projecting a shadow from the component.
 ## Type signature
 
 ```ts
-type Shadow = {
-  distance: number | string;
+interface Shadow {
+  distance: string | number;
   spacingX: number;
   spacingY: number;
-};
+}
 ```
 
 ## Supported components
 
-- [IsometricCube](../components/isometric-cube.md)
-- [IsometricPlane](../components/isometric-plane.md)
-- [IsometricGrid](../components/isometric-grid.md)
+- [IsometricCube](../components/isometric-cube.mdx)
+- [IsometricPlane](../components/isometric-plane.mdx)
+- [IsometricGrid](../components/isometric-grid.mdx)
 
 ## Example
 
@@ -62,10 +62,10 @@ export function PlaneShadow() {
 
 ## Fields
 
-| Field      | Type               | Description                                      |
-| ---------- | ------------------ | ------------------------------------------------ |
-| `distance` | `number \| string` | How far the shadow is projected from the object. |
-| `spacingX` | `number`           | Horizontal shadow direction multiplier.          |
-| `spacingY` | `number`           | Vertical shadow direction multiplier.            |
+| Field      | Type               | Description                                                                |
+| ---------- | ------------------ | -------------------------------------------------------------------------- |
+| `distance` | `number \| string` | How far the shadow is projected from the object. Numbers are treated as `rem`. |
+| `spacingX` | `number`           | Horizontal shadow direction multiplier.                                    |
+| `spacingY` | `number`           | Vertical shadow direction multiplier.                                      |
 
 Increase `distance` for softer, farther shadows. Use `spacingX` and `spacingY` to control direction.

@@ -28,11 +28,12 @@ const FeatureList: FeatureItem[] = [
     ),
   },
   {
-    title: "One dependency",
+    title: "Any Element",
     description: (
       <>
-        Relies on only one dependency for conditional styling: <code>clsx</code>
-        .
+        The <code>as</code> prop lets you turn a <code>section</code>,{" "}
+        <code>button</code>, or <code>li</code> into an isometric shape while
+        keeping its native props and event handlers.
       </>
     ),
   },

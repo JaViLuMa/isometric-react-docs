@@ -1,0 +1,208 @@
+---
+sidebar_position: 1
+title: Types
+---
+
+# Types
+
+This page lists the core TypeScript types used across `isometric-react`.
+
+The shared types live in `isometric-core`, the package `isometric-react` builds on. It is installed with `isometric-react`, but add it to your own dependencies before importing from it (package managers such as pnpm only let you import packages you list):
+
+```bash
+npm install isometric-core
+```
+
+```ts
+import type {
+  Border,
+  CubeSides,
+  Edge,
+  Position,
+  Rotation,
+  Shadow,
+  ShadowAnimation,
+  SizeAsObject,
+  SizeMultiplier,
+  SizeProps,
+} from "isometric-core";
+```
+
+Use them to type values you keep outside your JSX:
+
+```tsx
+import type { Position, Shadow } from "isometric-core";
+import { IsometricPlane } from "isometric-react/isometric-plane";
+
+const position: Position = { top: 1, left: 1 };
+const shadow: Shadow = { distance: 2, spacingX: 1, spacingY: 1 };
+
+export function Floor() {
+  return (
+    <IsometricPlane
+      size={{ width: 8, height: 8 }}
+      position={position}
+      shadow={shadow}
+    />
+  );
+}
+```
+
+To get the full props of a component, including the native props of its element, use React's `ComponentProps`:
+
+```ts
+import type { ComponentProps } from "react";
+import type { IsometricPlane } from "isometric-react/isometric-plane";
+
+type PlaneProps = ComponentProps<typeof IsometricPlane>;
+```
+
+## Geometry and layout
+
+### `SizeAsObject`
+
+```ts
+interface SizeAsObject {
+  width: string | number;
+  height: string | number;
+}
+```
+
+Used by `IsometricCube` and `IsometricPlane`.
+
+### `SizeProps`
+
+```ts
+type SizeProps = SizeAsObject | string | number;
+```
+
+A size given either as separate `width` and `height` or as a single value for both.
+
+### `Position`
+
+```ts
+interface Position {
+  top?: string | number;
+  left?: string | number;
+  elevation?: string | number;
+}
+```
+
+Used by `IsometricCube`, `IsometricPlane`, and `IsometricGrid`.
+
+### `SizeMultiplier`
+
+```ts
+interface SizeMultiplier {
+  width?: number;
+  height?: number;
+}
+```
+
+Used by `IsometricGrid`.
+
+## Surface and depth styling
+
+### `Border`
+
+```ts
+import type { Property } from "csstype";
+
+type Length = number | (string & {});
+
+interface Border {
+  size?: Property.BorderWidth<Length>;
+  style?: Property.BorderStyle;
+  color?: Property.BorderColor;
+}
+```
+
+Used by `IsometricCube` and `IsometricPlane`.
+
+### `Edge`
+
+```ts
+interface Edge {
+  depth?: string | number;
+  color?: string;
+}
+```
+
+Used by `IsometricPlane`.
+
+## Shadows and animation
+
+### `Shadow`
+
+```ts
+interface Shadow {
+  distance: string | number;
+  spacingX: number;
+  spacingY: number;
+}
+```
+
+Used by `IsometricCube`, `IsometricPlane`, and `IsometricGrid`.
+
+### `ShadowAnimation`
+
+```ts
+interface ShadowAnimation {
+  from: string | number;
+  to: string | number;
+  spacingX: number;
+  spacingY: number;
+  delay?: number;
+  duration?: number;
+  options?: string;
+}
+```
+
+Used by `IsometricCube`, `IsometricPlane`, and `IsometricGrid`.
+
+### `Rotation`
+
+```ts
+interface Rotation {
+  from: string | number;
+  to: string | number;
+  delay?: number;
+  duration?: number;
+}
+```
+
+Used by `IsometricCube`, `IsometricPlane`, and `IsometricGrid`.
+
+## Polymorphism and cube faces
+
+### `PolymorphicProps`
+
+```ts
+import type { ComponentPropsWithRef, ElementType } from "react";
+
+type AsProp<C extends ElementType> = {
+  as?: C;
+};
+
+type PropsToOmit<C extends ElementType, P> = keyof (AsProp<C> & P);
+
+type PolymorphicProps<C extends ElementType, P = {}> = P &
+  AsProp<C> &
+  Omit<ComponentPropsWithRef<C>, PropsToOmit<C, P>>;
+```
+
+Used by all public components to support the `as` prop. It is not exported; use `ComponentProps` as shown above.
+
+### `CubeSides`
+
+```ts
+type CubeSides =
+  | "top"
+  | "front-left"
+  | "front-right"
+  | "bottom"
+  | "back-left"
+  | "back-right";
+```
+
+Used by `IsometricCube.Side`.

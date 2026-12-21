@@ -1,0 +1,206 @@
+---
+sidebar_position: 7
+title: CSS Variables
+---
+
+import RenderedExample from "@site/src/components/RenderedExample";
+import { Isometric } from "isometric-react/isometric";
+import { IsometricCube } from "isometric-react/isometric-cube";
+import { IsometricPlane } from "isometric-react/isometric-plane";
+import styles from "@site/src/css/css-variables.module.css";
+
+# CSS Variables
+
+`isometric-react` is driven by CSS custom properties. Components turn their props into these variables, and the library styles read them. You can also set them yourself to customize visuals globally or per element.
+
+## How props and variables interact
+
+`IsometricCube`, `IsometricPlane`, and `IsometricGrid` write the variables for their props as inline styles on their element. As a result:
+
+- A variable written by a prop beats a regular stylesheet rule on the same element.
+- Variables that no prop wrote can be set from your stylesheets. Custom properties inherit, so setting them on a parent themes everything inside it.
+
+Some variables are written on every render because their props are required or have defaults: size and color on planes, size and depth on cubes, and size, color, line weight, and multipliers on grids.
+
+:::warning
+
+Do not pass `style` to `IsometricCube`, `IsometricPlane`, or `IsometricGrid`. It replaces the inline styles the component writes, variables included. Set variables from a stylesheet or a parent element instead.
+
+:::
+
+## Theme a scene from a stylesheet
+
+Cubes read their face borders from variables, so you can theme every cube in a scene without passing `border`:
+
+```css title="scene.css"
+.scene {
+  --isometric-border-size-cube: 2px;
+  --isometric-border-style-cube: dashed;
+  --isometric-border-color-cube: #4f8bff;
+}
+```
+
+```tsx
+import { Isometric } from "isometric-react/isometric";
+import { IsometricCube } from "isometric-react/isometric-cube";
+import "./scene.css";
+
+export function ThemedScene() {
+  return (
+    <Isometric className="scene">
+      <IsometricCube size={{ width: 5, height: 5 }} depth={5}>
+        <IsometricCube.Side side="top">Top</IsometricCube.Side>
+        <IsometricCube.Side side="front-left">Left</IsometricCube.Side>
+        <IsometricCube.Side side="front-right">Right</IsometricCube.Side>
+      </IsometricCube>
+    </Isometric>
+  );
+}
+```
+
+### Rendered example
+
+<RenderedExample>
+  <Isometric className={styles.scene}>
+    <IsometricCube size={{ width: 5, height: 5 }} depth={5}>
+      <IsometricCube.Side side="top">Top</IsometricCube.Side>
+      <IsometricCube.Side side="front-left">Left</IsometricCube.Side>
+      <IsometricCube.Side side="front-right">Right</IsometricCube.Side>
+    </IsometricCube>
+  </Isometric>
+</RenderedExample>
+
+## Override values written by props
+
+To override a variable that a prop wrote, use `!important` in a stylesheet. This is handy for states like `:hover`:
+
+```css title="tiles.css"
+.tile:hover {
+  --isometric-plane-color: #ff7a59 !important;
+}
+```
+
+```tsx
+import { Isometric } from "isometric-react/isometric";
+import { IsometricPlane } from "isometric-react/isometric-plane";
+import "./tiles.css";
+
+export function HoverTiles() {
+  return (
+    <Isometric>
+      <IsometricPlane
+        className="tile"
+        size={{ width: 4, height: 4 }}
+        color="#4f8bff"
+      />
+      <IsometricPlane
+        className="tile"
+        size={{ width: 4, height: 4 }}
+        color="#2c4ea3"
+        position={{ left: 5 }}
+      />
+    </Isometric>
+  );
+}
+```
+
+### Rendered example
+
+Hover over the tiles.
+
+<RenderedExample>
+  <Isometric>
+    <IsometricPlane
+      className={styles.tile}
+      size={{ width: 4, height: 4 }}
+      color="#4f8bff"
+    />
+    <IsometricPlane
+      className={styles.tile}
+      size={{ width: 4, height: 4 }}
+      color="#2c4ea3"
+      position={{ left: 5 }}
+    />
+  </Isometric>
+</RenderedExample>
+
+## Variable reference
+
+### Cube
+
+| Variable                        | Default | Purpose                      |
+| ------------------------------- | ------- | ---------------------------- |
+| `--isometric-cube-width`        | `0rem`  | Cube width.                  |
+| `--isometric-cube-height`       | `0rem`  | Cube height.                 |
+| `--isometric-cube-depth`        | `0rem`  | Cube depth.                  |
+| `--isometric-border-size-cube`  | `0px`   | Cube face border size.       |
+| `--isometric-border-style-cube` | `solid` | Cube face border style.      |
+| `--isometric-border-color-cube` | `#fff`  | Cube face border color base. |
+
+### Plane
+
+| Variable                  | Default   | Purpose           |
+| ------------------------- | --------- | ----------------- |
+| `--isometric-plane-width` | `0rem`    | Plane width.      |
+| `--isometric-plane-height` | `0rem`   | Plane height.     |
+| `--isometric-plane-color` | `#000000` | Plane fill color. |
+
+### Grid
+
+| Variable                      | Default | Purpose                 |
+| ----------------------------- | ------- | ----------------------- |
+| `--isometric-grid-size`       | `1rem`  | Base grid cell size.    |
+| `--isometric-grid-width`      | `1`     | Grid width multiplier.  |
+| `--isometric-grid-height`     | `1`     | Grid height multiplier. |
+| `--isometric-grid-color`      | `#000`  | Grid line color.        |
+| `--isometric-grid-lineweight` | `1%`    | Grid line thickness.    |
+
+### Border and edge helpers
+
+| Variable                   | Default   | Purpose                                     |
+| -------------------------- | --------- | ------------------------------------------- |
+| `--isometric-border-size`  | `0px`     | Border size for generic bordered elements.  |
+| `--isometric-border-style` | `solid`   | Border style for generic bordered elements. |
+| `--isometric-border-color` | `#000000` | Border color for generic bordered elements. |
+| `--isometric-edge-color`   | `#fff`    | Edge color base.                            |
+| `--isometric-edge-depth`   | `0px`     | Edge extrusion depth.                       |
+
+### Position
+
+| Variable                         | Default | Purpose           |
+| -------------------------------- | ------- | ----------------- |
+| `--isometric-position-top`       | `0rem`  | Top offset.       |
+| `--isometric-position-left`      | `0rem`  | Left offset.      |
+| `--isometric-position-elevation` | `0rem`  | Elevation offset. |
+
+### Rotation
+
+| Variable                        | Default  | Purpose                                   |
+| ------------------------------- | -------- | ----------------------------------------- |
+| `--isometric-rotation-from`     | `0deg`   | Start angle, also shown during the delay. |
+| `--isometric-rotation-to`       | `360deg` | End angle.                                |
+| `--isometric-rotation-duration` | `1s`     | Rotation animation duration.              |
+| `--isometric-rotation-delay`    | `0s`     | Rotation animation delay.                 |
+
+### Shadow
+
+| Variable                                | Default | Purpose                                   |
+| --------------------------------------- | ------- | ----------------------------------------- |
+| `--isometric-shadow-distance`           | `0`     | Shadow distance for opacity falloff math. |
+| `--isometric-shadow-distance-with-unit` | `1rem`  | Shadow distance with unit for transforms. |
+| `--isometric-shadow-spacing-x`          | `0`     | Shadow X direction multiplier.            |
+| `--isometric-shadow-spacing-y`          | `0`     | Shadow Y direction multiplier.            |
+
+### Shadow animation
+
+| Variable                                      | Default  | Purpose                                                       |
+| --------------------------------------------- | -------- | ------------------------------------------------------------- |
+| `--isometric-shadow-animation-from`           | `0`      | Animation start distance.                                     |
+| `--isometric-shadow-animation-to`             | `0`      | Animation end distance.                                       |
+| `--isometric-shadow-animation-from-with-unit` | `0rem`   | Start distance with unit for transforms.                      |
+| `--isometric-shadow-animation-to-with-unit`   | `0rem`   | End distance with unit for transforms.                        |
+| `--isometric-shadow-animation-duration`       | `1s`     | Shadow animation duration.                                    |
+| `--isometric-shadow-animation-delay`          | `0s`     | Shadow animation delay.                                       |
+| `--isometric-shadow-animation-options`        | _(none)_ | Extra animation options, for example `alternate infinite`.    |
+| `--isometric-shadow-spacing-x`                | `0`      | Shared X direction multiplier used by animation transforms.   |
+| `--isometric-shadow-spacing-y`                | `0`      | Shared Y direction multiplier used by animation transforms.   |

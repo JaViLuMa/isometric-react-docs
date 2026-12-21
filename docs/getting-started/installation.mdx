@@ -1,0 +1,73 @@
+---
+sidebar_position: 2
+title: Installation
+---
+
+# Installation
+
+Install `isometric-react` using your preferred package manager:
+
+```bash
+npm install isometric-react
+```
+
+```bash
+yarn add isometric-react
+```
+
+```bash
+pnpm add isometric-react
+```
+
+## Peer dependencies
+
+`isometric-react` is intended for React 19 projects (`^19.2.1`). Make sure your app uses compatible versions of:
+
+- `react`
+- `react-dom`
+
+## Entry points
+
+Each component lives in its own entry point, so your bundle only contains the components you import:
+
+| Import path                       | Exports                                   |
+| --------------------------------- | ----------------------------------------- |
+| `isometric-react/isometric`       | `Isometric`                               |
+| `isometric-react/isometric-cube`  | `IsometricCube`, with `IsometricCube.Side` |
+| `isometric-react/isometric-plane` | `IsometricPlane`                          |
+| `isometric-react/isometric-grid`  | `IsometricGrid`                           |
+| `isometric-react/isometric.css`   | The stylesheet for every component        |
+
+The shared prop types, such as `Position` and `Shadow`, are listed on the [Types](../api/types.mdx) page.
+
+## Styles
+
+Import the bundled stylesheet once in your app entry point (for example `src/main.tsx`, `src/index.tsx`, or `src/App.tsx`):
+
+```ts
+import "isometric-react/isometric.css";
+```
+
+It contains the styles for every component, along with the shared styles for positioning, borders, edges, shadows, and rotation. The class names and [CSS variables](../guides/css-variables.mdx) are global, so you can target them from your own stylesheets.
+
+Always render shapes inside an `Isometric` element.
+
+## Add the components
+
+Import the components you use and render them inside `Isometric`:
+
+```tsx
+import { Isometric } from "isometric-react/isometric";
+import { IsometricPlane } from "isometric-react/isometric-plane";
+import "isometric-react/isometric.css";
+
+export function Scene() {
+  return (
+    <Isometric>
+      <IsometricPlane size={{ width: 6, height: 6 }} />
+    </Isometric>
+  );
+}
+```
+
+After that, continue with the [Quick Start](./quick-start.mdx).

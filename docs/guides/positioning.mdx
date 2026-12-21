@@ -14,18 +14,18 @@ Use the `position` prop to offset a component on the isometric plane and control
 ## Type signature
 
 ```ts
-type Position = {
-  top?: number | string;
-  left?: number | string;
-  elevation?: number | string;
-};
+interface Position {
+  top?: string | number;
+  left?: string | number;
+  elevation?: string | number;
+}
 ```
 
 ## Supported components
 
-- [IsometricCube](../components/isometric-cube.md)
-- [IsometricPlane](../components/isometric-plane.md)
-- [IsometricGrid](../components/isometric-grid.md)
+- [IsometricCube](../components/isometric-cube.mdx)
+- [IsometricPlane](../components/isometric-plane.mdx)
+- [IsometricGrid](../components/isometric-grid.mdx)
 
 ## Example
 
@@ -62,10 +62,10 @@ export function PositionedPlane() {
 
 ## Fields
 
-| Field | Type | Description |
-| --- | --- | --- |
-| `top` | `number \| string` | Vertical offset on the isometric plane. |
-| `left` | `number \| string` | Horizontal offset on the isometric plane. |
+| Field       | Type               | Description                                   |
+| ----------- | ------------------ | --------------------------------------------- |
+| `top`       | `number \| string` | Vertical offset on the isometric plane.       |
+| `left`      | `number \| string` | Horizontal offset on the isometric plane.     |
 | `elevation` | `number \| string` | Elevates or lowers the element on the Z axis. |
 
-Numeric values use the library defaults. String values let you provide explicit CSS units like `"2rem"` or `"16px"`.
+Numeric values are treated as `rem`. String values let you provide explicit CSS units like `"2rem"` or `"16px"`. Omitted fields default to `0`.

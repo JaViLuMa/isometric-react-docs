@@ -43,7 +43,7 @@ const config: Config = {
         docs: {
           sidebarPath: "./sidebars.ts",
           editUrl:
-            "https://github.com/JaViLuMa/isometric-react-docs/tree/main/",
+            "https://github.com/JaViLuMa/isometric-react-docs/tree/master/",
         },
         blog: false,
         theme: {
@@ -72,7 +72,7 @@ const config: Config = {
           label: "Docs",
         },
         {
-          href: "https://github.com/JaViLuMa/isometric-react",
+          href: "https://github.com/JaViLuMa/isometric/tree/main/packages/react",
           label: "GitHub",
           position: "right",
         },
@@ -95,7 +95,7 @@ const config: Config = {
           items: [
             {
               label: "GitHub",
-              href: "https://github.com/JaViLuMa/isometric-react",
+              href: "https://github.com/JaViLuMa/isometric/tree/main/packages/react",
             },
           ],
         },
@@ -105,6 +105,7 @@ const config: Config = {
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
+      additionalLanguages: ["bash"],
     },
   } satisfies Preset.ThemeConfig,
 };

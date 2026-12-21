@@ -1,0 +1,10 @@
+.scene {
+  --isometric-border-size-cube: 2px;
+  --isometric-border-style-cube: dashed;
+  --isometric-border-color-cube: #4f8bff;
+}
+
+.tile:hover {
+  /* biome-ignore lint/complexity/noImportantStyles: beats the inline variable written by the color prop */
+  --isometric-plane-color: #ff7a59 !important;
+}

@@ -33,11 +33,11 @@ type CommonPolymorphicProp = {
 
 ## Supported components
 
-- [Isometric](../components/isometric.md)
-- [IsometricCube](../components/isometric-cube.md)
+- [Isometric](../components/isometric.mdx)
+- [IsometricCube](../components/isometric-cube.mdx)
 - `IsometricCube.Side`
-- [IsometricPlane](../components/isometric-plane.md)
-- [IsometricGrid](../components/isometric-grid.md)
+- [IsometricPlane](../components/isometric-plane.mdx)
+- [IsometricGrid](../components/isometric-grid.mdx)
 
 ## Example
 
@@ -77,3 +77,5 @@ export function PolymorphicExample() {
 
 - The chosen `as` element controls which native props are available (for example `href` for links or `type` for buttons).
 - Component-specific props such as `size`, `depth`, or `position` still work the same.
+- `ref` is forwarded to the rendered element, and its type follows the `as` element.
+- `className` is added next to the library's own classes. On `Isometric` it goes to the inner `.isometric` element; every other prop goes to the outer one.
